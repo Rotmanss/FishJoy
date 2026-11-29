@@ -2,6 +2,7 @@ from django.shortcuts import render
 import requests
 import datetime
 
+from spots.geocoding import geocode, is_google_maps_link
 from spots.utils import DataMixin
 
 
@@ -9,29 +10,28 @@ def weather(request):
     mixin = DataMixin()
     context = mixin.get_user_context(title='Weather')
 
-    # API to find location to get weather data
-    location = request.GET.get('loca')
+    location = request.GET.get('loca', '')
 
-    api_key = '70cfca58af774dc1b1515d85e564bab9'
-    url = f'https://api.opencagedata.com/geocode/v1/json?q={location}&key={api_key}'
-
-    response = requests.get(url).json()
-    if response['total_results'] == 0:
+    result = geocode(location)
+    if result is None:
         return render(request, 'weather/weather.html', context={**context, 'title': 'Weather', 'location': location,
                                                                 'error': True})
 
-    result = response['results'][0]
-    latitude = result['geometry']['lat']
-    longitude = result['geometry']['lng']
+    latitude, longitude, place = result
+    # Show the user's own text unless it is a raw link
+    title = place if is_google_maps_link(location) else location
 
     # API to get current weather on this location
     key = 'd821be5ae077c5a1b9ac770bd9eb4977'
-    url = f'https://api.openweathermap.org/data/2.5/weather?lat={latitude}&lon={longitude}&appid={key}&units=metric'
+    url = 'https://api.openweathermap.org/data/2.5/weather'
 
-    params = {'q': location, 'appid': key, 'units': 'metric'}
+    params = {'lat': latitude, 'lon': longitude, 'appid': key, 'units': 'metric'}
 
-    r = requests.get(url=url, params=params)
-    if not r.status_code == 200:
+    try:
+        r = requests.get(url=url, params=params, timeout=10)
+    except requests.RequestException:
+        r = None
+    if r is None or r.status_code != 200:
         return render(request, 'weather/weather.html', context={**context, 'title': 'Weather', 'location': location,
                                                                 'error': True})
 
@@ -46,10 +46,13 @@ def weather(request):
     day = datetime.date.fromtimestamp(res['dt']).strftime('%B %d %Y %I %p')
 
     # API to get weather forecast on this location
-    url = f'https://api.openweathermap.org/data/2.5/forecast?lat={latitude}&lon={longitude}&appid={key}&units=metric'
+    url = 'https://api.openweathermap.org/data/2.5/forecast'
 
-    r = requests.get(url=url, params=params)
-    if not r.status_code == 200:
+    try:
+        r = requests.get(url=url, params=params, timeout=10)
+    except requests.RequestException:
+        r = None
+    if r is None or r.status_code != 200:
         return render(request, 'weather/weather.html', context={**context, 'title': 'Weather', 'location': location,
                                                                 'error': True})
 
@@ -71,7 +74,7 @@ def weather(request):
         'icon': icon,
         'temp': temp,
         'day': day,
-        'location': location,
+        'location': title,
         'pressure': pressure,
         'humidity': humidity,
         'wind': wind,

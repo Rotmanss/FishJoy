@@ -19,7 +19,7 @@ class Spots(models.Model):
     title = models.CharField(max_length=50, verbose_name='Spot name')
     slug = models.SlugField(max_length=50, unique=True, db_index=True, verbose_name='URL')
     rating = models.IntegerField(default=1, validators=[MaxValueValidator(10), MinValueValidator(1)])
-    location = models.CharField(max_length=50)
+    location = models.CharField(max_length=500, help_text='Address (e.g. "Gdansk, Dluga 1") or a Google Maps link')
     photo = models.ImageField(upload_to="photos/spot/%Y/%m/%d/")
     max_depth = models.FloatField(validators=[MaxValueValidator(10000), MinValueValidator(1)], verbose_name='Max depth')
     fish = models.ManyToManyField('Fish', symmetrical=False)

@@ -1,7 +1,7 @@
 from django.shortcuts import render
 import folium
-import requests
 
+from spots.geocoding import geocode
 from spots.utils import DataMixin
 
 
@@ -9,23 +9,24 @@ def map_app(request):
     mixin = DataMixin()
     context = mixin.get_user_context(title='Map')
 
-    location = request.GET.get('spot')
+    location = request.GET.get('spot', '')
 
-    api_key = '70cfca58af774dc1b1515d85e564bab9'
-    url = f'https://api.opencagedata.com/geocode/v1/json?q={location}&key={api_key}'
-
-    response = requests.get(url).json()
-    if response['total_results'] == 0:
+    result = geocode(location)
+    if result is None:
         return render(request, 'map/map.html', context={**context, 'title': 'Map', 'location': location, 'error': True})
 
-    result = response['results'][0]
+    latitude, longitude, place = result
 
-    latitude = result['geometry']['lat']
-    longitude = result['geometry']['lng']
-    city = result['components']['city'] if 'city' in result['components'] else location
-
-    map = folium.Map(zoom_start=10)
-    folium.Marker([latitude, longitude], tooltip='Click for more', popup=city).add_to(map)
+    map = folium.Map(location=[latitude, longitude], zoom_start=13, tiles=None)
+    folium.TileLayer(
+        tiles='https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        attr='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        name='OpenStreetMap',
+        max_zoom=19,
+        # OSM tile policy requires a Referer; Django's default Referrer-Policy (same-origin) strips it
+        referrerPolicy='strict-origin-when-cross-origin',
+    ).add_to(map)
+    folium.Marker([latitude, longitude], tooltip='Click for more', popup=place).add_to(map)
 
     map = map._repr_html_()
     context = {**context, 'map': map, 'error': False}

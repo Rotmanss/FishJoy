@@ -79,26 +79,14 @@ WSGI_APPLICATION = 'FishJoy.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.1/ref/settings/#databases
 
-# Local PostgreSQL configuration (for running without Docker)
-#DATABASES = {
-#    'default': {
-#       'ENGINE': 'django.db.backends.postgresql_psycopg2',
-#        'NAME': 'spots',
-#        'USER': 'postgres',
-#        'PASSWORD': 'asdasd123123',
-#        'HOST': '127.0.0.1',
-#        'PORT': '5432',
-#    }
-#}
-
-# Docker configuration (for running with docker-compose)
+# Local PostgreSQL by default; docker-compose sets DB_HOST=spots_db
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': 'spots',
         'USER': 'postgres',
         'PASSWORD': 'asdasd123123',
-        'HOST': 'spots_db',
+        'HOST': os.environ.get('DB_HOST', '127.0.0.1'),
         'PORT': 5432,
     }
 }
@@ -140,7 +128,8 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'static')
-STATICFILES_DIRS_DIRS = []
+# webpack output (npm run build) -> frontend/dist/bundle/main.{css,js}
+STATICFILES_DIRS = [os.path.join(BASE_DIR, 'frontend', 'dist')]
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.1/ref/settings/#default-auto-field

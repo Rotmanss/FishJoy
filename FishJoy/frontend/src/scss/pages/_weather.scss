@@ -1,0 +1,142 @@
+@use 'abstracts' as *;
+
+.weather-container {
+    margin: 50px auto;
+    max-width: 800px;
+    text-align: center;
+    font-size: 1.2rem;
+
+    h1,
+    h2 {
+        margin: 20px 0;
+    }
+
+    @include respond('md') {
+        margin: 20px auto;
+        padding: 0 15px;
+        font-size: 1rem;
+    }
+
+    @include respond('sm') {
+        font-size: .9rem;
+    }
+}
+
+.weather-current {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 40px;
+
+    img {
+        height: 150px;
+        margin-right: 40px;
+    }
+
+    @include respond('md') {
+        flex-direction: column;
+        margin-bottom: 30px;
+
+        img {
+            height: 120px;
+            margin-right: 0;
+            margin-bottom: 20px;
+        }
+    }
+
+    @include respond('sm') {
+        img {
+            height: 100px;
+        }
+    }
+}
+
+.weather-description {
+    text-align: left;
+
+    h3 {
+        margin: 0;
+        font-size: 2rem;
+    }
+
+    p {
+        margin: 10px 0;
+        font-size: 1.2rem;
+    }
+
+    @include respond('md') {
+        text-align: center;
+
+        h3 {
+            font-size: 1.5rem;
+        }
+
+        p {
+            font-size: 1rem;
+        }
+    }
+
+    @include respond('sm') {
+        h3 {
+            font-size: 1.3rem;
+        }
+    }
+}
+
+.weather-forecast {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+    @include respond('md') {
+        flex-direction: column;
+    }
+}
+
+.weather-forecast-item {
+    width: 30%;
+    margin-bottom: 30px;
+    border: 2px solid #ccc;
+    padding: 20px;
+    text-align: center;
+
+    p {
+        margin: 0;
+        font-size: 1.2rem;
+    }
+
+    img {
+        height: 70px;
+        margin-bottom: 20px;
+    }
+
+    @include respond('md') {
+        width: 100%;
+        margin-bottom: 20px;
+
+        p {
+            font-size: 1rem;
+        }
+    }
+
+    @include respond('sm') {
+        img {
+            height: 60px;
+        }
+    }
+}
+
+.weather-forecast-description {
+    text-align: left;
+
+    p {
+        margin: 10px 0;
+        font-size: 1.2rem;
+    }
+
+    @include respond('md') {
+        p {
+            font-size: 1rem;
+        }
+    }
+}

@@ -1,0 +1,36 @@
+// Colors
+$color-bg: #c5f3ab;
+$color-dark: #042331;
+$color-dark-alt: #063146;
+$color-accent: #ffb700;
+$color-accent-alt: #f3af06;
+$color-link: #9d3126;
+$color-cell: #96cc71;
+$color-border-green: #4fb308;
+$color-pagination: #60a989;
+$color-pagination-idle: #ccc;
+$color-error: #cc0000;
+$color-search-text: #4e0c79;
+$color-panel: #eee;
+$color-panel-text: #555;
+$color-white: #fff;
+
+// Layout
+$sidebar-width: 210px;
+$header-height: 60px;
+$footer-height: 60px;
+
+// Fonts
+$font-main: Arial, sans-serif;
+$font-logo: 'Monotype Corsiva', Tahoma, Arial, sans-serif;
+$font-footer: Verdana, Geneva, Tahoma, sans-serif;
+
+// Breakpoints (max-width, desktop-first)
+$breakpoints: (
+    'lg': 1024px,
+    'md': 768px,
+    'sm': 480px,
+);
+
+$transition-fast: .3s;
+$transition-slow: .4s;

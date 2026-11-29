@@ -17,12 +17,24 @@ services:
       dockerfile: Dockerfile
     command: bash -c "python /code/manage.py migrate --noinput &&
              python /code/manage.py runserver 0.0.0.0:8000"
+    environment:
+      DB_HOST: spots_db
     volumes:
       - .:/code
     ports:
       - 8000:8000
     depends_on:
       - spots_db
+      - frontend
+  frontend:
+    container_name: spots_frontend
+    image: node:20-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run build && npm run watch -- --watch-options-poll=1000"
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
 volumes:
+  node_modules:
   postgres_data:
   

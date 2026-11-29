@@ -1,0 +1,129 @@
+@use 'abstracts' as *;
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    width: $sidebar-width;
+    height: 100%;
+    background: $color-dark;
+    overflow-y: auto;
+
+    header {
+        font-size: 22px;
+        color: $color-white;
+        text-align: center;
+        line-height: 60px;
+        background: $color-dark-alt;
+        user-select: none;
+    }
+
+    ul {
+        a {
+            display: block;
+            height: 100%;
+            width: 100%;
+            line-height: 65px;
+            font-size: 20px;
+            color: $color-white;
+            padding-left: 40px;
+            box-sizing: border-box;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+            border-bottom: 1px solid black;
+            transition: $transition-slow;
+        }
+
+        li:hover a {
+            padding-left: 50px;
+        }
+    }
+
+    @include respond('md') {
+        transform: translateX(-100%);
+        transition: transform $transition-fast ease;
+        z-index: 1000;
+
+        &.active {
+            transform: translateX(0);
+        }
+
+        ul a {
+            font-size: 18px;
+            line-height: 50px;
+        }
+    }
+
+    @include respond('sm') {
+        header {
+            font-size: 18px;
+            line-height: 50px;
+        }
+
+        ul {
+            a {
+                font-size: 16px;
+                line-height: 45px;
+                padding-left: 30px;
+            }
+
+            li:hover a {
+                padding-left: 35px;
+            }
+        }
+    }
+}
+
+.mobile-menu-toggle {
+    display: none;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 1001;
+    background: $color-dark;
+    border: none;
+    border-radius: 5px;
+    padding: 8px;
+    cursor: pointer;
+    width: 45px;
+    height: 40px;
+    flex-direction: column;
+    justify-content: space-around;
+
+    span {
+        display: block;
+        width: 30px;
+        height: 3px;
+        background: $color-white;
+        transition: $transition-fast;
+        border-radius: 2px;
+    }
+
+    &.active span {
+        &:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        &:nth-child(2) {
+            opacity: 0;
+        }
+
+        &:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+    }
+
+    @include respond('md') {
+        display: flex;
+    }
+
+    @include respond('sm') {
+        width: 40px;
+        height: 35px;
+        top: 8px;
+        left: 8px;
+
+        span {
+            width: 25px;
+            height: 2px;
+        }
+    }
+}

@@ -1,0 +1,112 @@
+@use 'abstracts' as *;
+
+.header {
+    min-height: $header-height;
+    background: $color-accent;
+    margin-left: $sidebar-width;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    border-bottom: 1px solid $color-border-green;
+
+    @include respond('md') {
+        margin-left: 0;
+        padding-top: 60px;
+        min-height: auto;
+    }
+
+    @include respond('sm') {
+        padding-top: 50px;
+    }
+}
+
+ul.mainmenu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    min-height: $header-height;
+    overflow: hidden;
+
+    li {
+        float: left;
+        margin: 10px 25px 0 35px;
+
+        a {
+            font-size: 30px;
+            @include hover-link($color-link, $color-dark-alt);
+        }
+
+        div.logo a {
+            padding: 0;
+            width: 120px;
+            margin-right: 10px;
+            font-family: $font-logo;
+            font-size: 40px;
+            color: black;
+        }
+
+        &.last {
+            float: right;
+            font-size: 30px;
+            color: $color-link;
+        }
+    }
+
+    @include respond('lg') {
+        li {
+            margin: 10px 15px 0;
+
+            a,
+            &.last {
+                font-size: 24px;
+            }
+        }
+    }
+
+    @include respond('md') {
+        min-height: auto;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+
+        li {
+            float: none;
+            margin: 8px 0;
+            width: 100%;
+            text-align: center;
+
+            a,
+            &.last {
+                font-size: 20px;
+            }
+
+            div.logo a {
+                font-size: 32px;
+                width: 100%;
+            }
+
+            &.last {
+                float: none;
+                margin-top: 8px;
+            }
+        }
+    }
+
+    @include respond('sm') {
+        li {
+            margin: 5px 0;
+
+            a {
+                font-size: 18px;
+            }
+
+            div.logo a {
+                font-size: 28px;
+            }
+
+            &.last {
+                font-size: 16px;
+                margin-top: 5px;
+            }
+        }
+    }
+}

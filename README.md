@@ -15,6 +15,24 @@ For extra questions you can text on romanromapev@gmail.com.
 
 Important: you have to be authorized to fill the form!
 
+## Frontend
+Styles are written in **Sass** (responsive, media queries via `respond()` mixin) and bundled with **webpack**
+from `FishJoy/frontend/src` into `FishJoy/frontend/dist/bundle`.
+
+## Running without Docker
+
+Requirements: Python 3.11, Node.js 20+, PostgreSQL with database `spots` (user `postgres`, password from `settings.py`).
+
+```bash
+cd FishJoy/FishJoy
+pip install -r requirements.txt
+npm install
+npm run build              # or: npm run watch (rebuild on change)
+python manage.py migrate
+python manage.py runserver
+```
+Open **http://localhost:8000**.
+
 ## Running with Docker
 
 ### Prerequisites
@@ -55,6 +73,7 @@ Important: you have to be authorized to fill the form!
 ### What's Running?
 - **PostgreSQL 15** database (port 5432, internal)
 - **Django** web application (port 8000)
+- **Node 20** container running webpack in watch mode (builds Sass/JS)
 - Database data persists in Docker volumes
 
 ### Useful Commands

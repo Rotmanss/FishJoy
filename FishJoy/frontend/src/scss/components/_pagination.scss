@@ -1,0 +1,77 @@
+@use 'abstracts' as *;
+
+$pagination-size: 45px;
+$pagination-size-mobile: 35px;
+
+nav.pagination {
+    text-align: center;
+    margin: 0 0 20px 200px;
+    user-select: none;
+
+    li {
+        list-style: none;
+        margin: 5px;
+        display: inline-block;
+
+        a {
+            color: $color-white;
+            text-decoration: none;
+            font-size: 20px;
+            line-height: $pagination-size;
+        }
+    }
+
+    @include respond('md') {
+        margin: 0 0 20px;
+
+        li a {
+            font-size: 16px;
+            line-height: $pagination-size-mobile;
+        }
+    }
+}
+
+li.pagination-previous,
+li.pagination-next {
+    @include circle($pagination-size);
+    background: $color-pagination;
+    cursor: pointer;
+    transition: $transition-fast ease;
+}
+
+li.pagination-previous:hover {
+    transform: translateX(-5px);
+}
+
+li.pagination-next:hover {
+    transform: translateX(5px);
+}
+
+li.pagination-elements {
+    @include circle($pagination-size);
+    background: $color-pagination-idle;
+}
+
+li.pagination-current {
+    @include circle($pagination-size);
+    background: $color-pagination;
+    font-size: 20px;
+    line-height: $pagination-size;
+}
+
+li.pagination-previous,
+li.pagination-next,
+li.pagination-elements,
+li.pagination-current {
+    @include respond('md') {
+        width: $pagination-size-mobile;
+        margin: 3px;
+    }
+}
+
+li.pagination-current {
+    @include respond('md') {
+        font-size: 16px;
+        line-height: $pagination-size-mobile;
+    }
+}

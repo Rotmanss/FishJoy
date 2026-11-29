@@ -5,6 +5,9 @@
 __pycache__
 db.sqlite3
 
+# Node / webpack (frontend/dist is covered by dist/ below)
+node_modules/
+
 # PostgreSQL data directories (Docker runtime data)
 FishJoy/data/db/
 FishJoy/code/db/

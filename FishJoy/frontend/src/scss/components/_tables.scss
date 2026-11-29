@@ -1,0 +1,105 @@
+@use 'abstracts' as *;
+
+// Shared look of the spot / fish tables
+@mixin data-table($width, $width-lg, $float: none, $img-offset: 40px) {
+    border: 2px solid $color-dark;
+    border-collapse: collapse;
+    width: $width;
+    float: $float;
+    margin: 30px auto 10px;
+
+    th,
+    td {
+        border: 1px solid $color-dark;
+        padding: 15px;
+        text-align: center;
+    }
+
+    th {
+        background-color: $color-accent-alt;
+    }
+
+    td {
+        background: $color-cell;
+
+        img {
+            display: block;
+            width: 250px;
+            margin-left: $img-offset;
+        }
+
+        p {
+            font-size: 30px;
+        }
+    }
+
+    caption h1 {
+        margin-bottom: 20px;
+    }
+
+    a {
+        font-size: 30px;
+        @include hover-link;
+    }
+
+    @include respond('lg') {
+        width: $width-lg;
+    }
+
+    @include respond('md') {
+        width: 100%;
+        float: none;
+        margin: 20px 0;
+        display: block;
+        overflow-x: auto;
+
+        td {
+            img {
+                width: 150px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            p {
+                font-size: 18px;
+            }
+        }
+
+        a {
+            font-size: 20px;
+        }
+    }
+
+    @include respond('sm') {
+        th,
+        td {
+            padding: 8px;
+        }
+
+        td {
+            img {
+                width: 100px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+        }
+
+        a {
+            font-size: 18px;
+        }
+    }
+}
+
+table.spot-table {
+    @include data-table(80%, 95%);
+}
+
+table.fish-table {
+    @include data-table(40%, 48%, left, 20px);
+}
+
+table.spot-reverse-table {
+    @include data-table(40%, 48%, right, 20px);
+}

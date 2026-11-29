@@ -1,0 +1,102 @@
+@use 'abstracts' as *;
+
+.form-input {
+    width: 300px;
+    font-size: 16px;
+    margin-top: 10px;
+
+    @include respond('md') {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+.form-label {
+    display: inline-block;
+    min-width: 150px;
+    vertical-align: top;
+    padding: 10px;
+
+    @include respond('md') {
+        display: block;
+        min-width: auto;
+        width: 100%;
+        text-align: left;
+    }
+}
+
+.form-error ul {
+    list-style: none;
+    padding: 0;
+    color: $color-error;
+}
+
+.form-button {
+    min-width: 200px;
+    font-size: 16px;
+    margin-top: 20px;
+
+    @include respond('md') {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+form.search-bar {
+    width: 100%;
+    padding: 7px 10px;
+    background: rgba(255, 255, 255, .3);
+    display: flex;
+    align-items: center;
+    border-radius: 60px;
+    backdrop-filter: blur(4px) saturate(180%);
+
+    input {
+        background: transparent;
+        flex: 1;
+        border: 0;
+        outline: none;
+        font-size: 20px;
+        color: $color-search-text;
+    }
+
+    button {
+        @include icon-button(25px, 50%);
+        margin-left: -50px;
+
+        img {
+            width: 20px;
+        }
+    }
+
+    @include respond('md') {
+        margin: 10px auto;
+        width: 90%;
+        max-width: 400px;
+
+        input {
+            font-size: 16px;
+        }
+
+        button {
+            margin-left: -30px;
+        }
+    }
+
+    @include respond('sm') {
+        width: 85%;
+        padding: 5px 8px;
+
+        input {
+            font-size: 14px;
+        }
+
+        button {
+            margin-left: -25px;
+
+            img {
+                width: 16px;
+            }
+        }
+    }
+}

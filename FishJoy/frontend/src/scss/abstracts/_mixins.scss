@@ -1,0 +1,50 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+// Usage: @include respond('md') { ... }
+@mixin respond($breakpoint) {
+    @if not map.has-key($breakpoints, $breakpoint) {
+        @error "Unknown breakpoint `#{$breakpoint}`. Available: #{map.keys($breakpoints)}";
+    }
+
+    @media screen and (max-width: map.get($breakpoints, $breakpoint)) {
+        @content;
+    }
+}
+
+@mixin dark-link-button($padding: 10px) {
+    padding: $padding;
+    background: $color-dark;
+    color: $color-white;
+    font-size: 20px;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    border-bottom: 1px solid black;
+    transition: $transition-fast;
+
+    &:hover {
+        color: $color-accent;
+    }
+}
+
+@mixin hover-link($color: $color-dark-alt, $hover: $color-link) {
+    color: $color;
+    transition: $transition-fast;
+
+    &:hover {
+        color: $hover;
+    }
+}
+
+@mixin circle($size) {
+    width: $size;
+    border-radius: 50%;
+}
+
+@mixin icon-button($size: 25px, $radius: 20%) {
+    border: 0;
+    border-radius: $radius;
+    width: $size;
+    height: $size;
+    background: transparent;
+    cursor: pointer;
+}

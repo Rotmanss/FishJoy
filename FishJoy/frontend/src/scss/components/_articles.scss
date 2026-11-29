@@ -1,0 +1,166 @@
+@use 'abstracts' as *;
+
+ul.list-articles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+div.article-panel {
+    background: $color-panel;
+    padding: 5px 10px;
+    box-sizing: border-box;
+    overflow: hidden;
+    color: $color-panel-text;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ccc;
+    border-top: 1px solid #ccc;
+
+    p.first {
+        margin: 0;
+        float: left;
+    }
+
+    p.last {
+        margin: 0;
+        float: right;
+    }
+
+    @include respond('md') {
+        p.first,
+        p.last {
+            float: none;
+            display: block;
+            margin: 5px 0;
+        }
+    }
+}
+
+img.article-image {
+    max-width: 300px;
+    height: auto;
+    float: left;
+    padding: 0 15px 10px 0;
+
+    @include respond('md') {
+        max-width: 100%;
+        float: none;
+        padding: 0 0 10px;
+        display: block;
+        margin: 0 auto;
+    }
+}
+
+p.link-read-post {
+    text-align: right;
+    margin-bottom: 20px;
+    margin-top: 10px;
+
+    a {
+        @include dark-link-button;
+    }
+}
+
+p.edit {
+    text-align: right;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    float: right;
+    clear: both;
+
+    a {
+        @include dark-link-button(10px 20px);
+    }
+}
+
+p.link-read-post a,
+p.edit a {
+    @include respond('sm') {
+        font-size: 16px;
+        padding: 8px 15px;
+    }
+}
+
+p.description {
+    margin-left: 307px;
+    padding: 7px;
+    font-size: 20px;
+
+    i {
+        color: $color-dark;
+        font-size: 22px;
+        padding-right: 5px;
+    }
+
+    @include respond('md') {
+        margin-left: 0;
+        padding: 10px;
+        font-size: 18px;
+    }
+
+    @include respond('sm') {
+        font-size: 16px;
+    }
+}
+
+h1.single-spot {
+    margin-bottom: 20px;
+    padding: 5px;
+    display: inline-block;
+}
+
+img.single-spot-photo {
+    max-width: 500px;
+    height: auto;
+    padding-bottom: 10px;
+
+    @include respond('md') {
+        max-width: 100%;
+        display: block;
+        margin: 0 auto;
+    }
+}
+
+p.single-spot-description {
+    padding: 10px;
+    font-size: 25px;
+
+    i {
+        color: $color-dark;
+        font-size: 27px;
+        padding-right: 5px;
+    }
+
+    @include respond('md') {
+        font-size: 20px;
+
+        i {
+            font-size: 22px;
+        }
+    }
+
+    @include respond('sm') {
+        font-size: 16px;
+    }
+}
+
+p.searched-data {
+    padding: 5px;
+    font-size: 20px;
+}
+
+p.about {
+    padding: 5px;
+    margin-top: 10px;
+    font-size: 20px;
+}
+
+p.add-auth {
+    font-size: 20px;
+    color: $color-error;
+    padding: 5px;
+
+    a {
+        @include hover-link;
+    }
+}

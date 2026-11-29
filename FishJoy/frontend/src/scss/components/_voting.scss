@@ -1,0 +1,30 @@
+@use 'abstracts' as *;
+
+.voting {
+    display: inline-block;
+    margin-right: 10px;
+
+    img {
+        width: 20px;
+
+        @include respond('sm') {
+            width: 18px;
+        }
+    }
+}
+
+.like-button,
+.dislike-button {
+    @include icon-button;
+    transition: transform $transition-fast ease;
+
+    &:hover {
+        transform: scale(1.1);
+    }
+
+    // Touch-friendly size (min. ~44px tap area)
+    @include respond('sm') {
+        width: 35px;
+        height: 35px;
+    }
+}
